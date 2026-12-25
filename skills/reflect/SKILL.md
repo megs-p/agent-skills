@@ -50,7 +50,7 @@ Drop one-offs and details that drift (SHAs, versions, counts).
 | the repo's `AGENTS.md` / `CLAUDE.md` | a rule for every agent in this repo, seen at least twice |
 | a skill the user owns, edited in their own skills repo and committed there | how a workflow skill should behave; edit its description if it should have fired |
 | the agent's memory | a fact about the user or how they like to work |
-| **Backlog** (a ticket, via `to-tickets` or an issue) | anything a test, type, lint or script could enforce: structure beats prose |
+| **Backlog** (an issue in the repo's tracker) | anything a test, type, lint or script could enforce: structure beats prose |
 
 Skills that come from someone else's repo or plugin are owned upstream. Write the change you'd want in them as a lesson instead of editing them.
 

@@ -3,20 +3,32 @@ name: spec-review
 description: Review a branch or PR against its spec along two axes, Spec (did it build what was asked?) and Standards (does it follow the repo's rules?). Use when the user wants to check work against its spec, plan or issue, or says "spec review" or "review since X".
 ---
 
-This is Matt Pocock's `code-review` skill (github.com/mattpocock/skills) under another name, because Claude Code has a built-in `/code-review` that can hide it.
+# Spec review
 
-Find his skill and follow it exactly:
+Two separate reviews of one diff, reported side by side. Keep them apart, in two workers if the harness can start them or in two passes if not, so one doesn't colour the other.
 
-- as a plugin skill: `mattpocock-skills:code-review`;
-- as files: `code-review/SKILL.md` in the agent skills folder, usually `~/.agents/skills/`.
+## 1. Pin the diff
 
-Wherever it, or `implement`, says `/code-review`, use this skill.
+Take the base the user gives (a branch, tag or commit). With none, use the default branch. Run `git diff <base>...HEAD` and `git log <base>..HEAD --oneline`. If the base doesn't resolve or the diff is empty, say so and stop.
 
-If neither copy is installed, review the diff directly on the same two axes, each in its own pass:
+## 2. Find the spec and the standards
 
-1. **Spec**: for each requirement in the spec, is it implemented, partly implemented or missing? Anything built that the spec didn't ask for?
-2. **Standards**: does the diff follow the repo's written rules (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, a coding-standards file)? Cite the rule for each finding.
+- **Spec**: `work/<feature>/plan.md` if it exists, otherwise an issue named in the commits, or a path the user gives. Read `work/<feature>/decisions.md` too: a departure from the plan that was logged with a reason is a decision for the user to judge, not a silent miss. With no spec, say so and review Standards only.
+- **Standards**: the repo's written rules: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, a coding-standards file. When the repo documents nothing, use this baseline:
+  - names that don't say what a thing is or does;
+  - the same logic written twice;
+  - a function doing several jobs;
+  - dead or unreachable code;
+  - a test that would still pass if the code were broken;
+  - a comment that only restates the code.
 
-Report the two lists side by side, each finding with its `file:line`.
+  A written repo rule always beats the baseline. Skip anything a linter or type check already enforces.
 
-When the work has a `work/<feature>/` folder, `plan.md` there is the spec. Also give the Spec reviewer `decisions.md`: a logged departure from the plan with a reason is a decision for the user to judge, not a silent miss.
+## 3. Review
+
+- **Spec**: for every requirement or acceptance criterion, is it met, partly met or missing? Point to the code and the test that prove it. Also list anything built that the spec didn't ask for.
+- **Standards**: every place the diff breaks a rule, citing the rule.
+
+## 4. Report
+
+Two lists, Spec and Standards. Every finding has its `file:line` and one line on why it matters, most serious first. End with a one-line verdict for each axis.

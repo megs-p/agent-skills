@@ -46,7 +46,7 @@ HANDBACK <stage> <feature>: <done|blocked> · <files> · questions: <n>
 
 ## 0. Kick off
 
-1. Find out what to build: who it is for, what "done" looks like, and what is out of scope. Use `grill-me` if it is installed. This is the product session's own work: the product's what and why.
+1. Find out what to build: who it is for, what "done" looks like, and what is out of scope. This is the product session's own work, the product's what and why. Ask one question at a time, offering your recommended answer with each, so the user can reply "yes" from a phone. Stop when another answer wouldn't change the plan.
 2. Pick a short kebab-case name, `<feature>`. In a folder holding several repositories, ask which one.
 3. Make the branch and a separate checkout for it, next to the repo:
    `git worktree add ../<repo>-<feature> -b feat/<feature> <default branch>`
@@ -89,7 +89,7 @@ Then:
 
 ## The board
 
-Repost it after every gate, short enough to read on a phone:
+Repost it after every gate, in plain words, short enough to read on a phone. When something is ready to try, give its full address, never just "it's running".
 
 ```
 <feature> — round <n>
