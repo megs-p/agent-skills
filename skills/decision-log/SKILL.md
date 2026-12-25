@@ -5,7 +5,7 @@ description: Keep a decision log while building, one row per decision with its r
 
 # Decision log
 
-One log per piece of work, so a reviewer (the user or an evaluator thread) can see what was chosen, why, and what proves it, without reading the whole conversation.
+One log per piece of work, so a reviewer (the user or an evaluator) can see what was chosen, why, and what proves it, without reading the whole conversation.
 
 ## Where it lives
 
@@ -47,7 +47,7 @@ Decision points, not every action:
 ## Rules
 
 - **Append only.** A wrong row is fixed by a new row that supersedes it ("supersedes row of 14:05: …"). Never edit or delete a row.
-- **A new run says so.** When a different thread or agent continues the work, its first row has step `start` and names the thread.
+- **A new run says so.** When a different session or agent continues the work, its first row has step `start` and names that session.
 
 ## Before handing back
 

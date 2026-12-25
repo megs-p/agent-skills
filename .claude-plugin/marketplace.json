@@ -9,10 +9,15 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "version": "0.1.0",
-      "description": "Plan, build and evaluate a feature in separate threads, gated from one product thread, and learn from each round.",
+      "version": "0.2.0",
+      "description": "Plan, build and evaluate a feature with fresh worker agents, gated from one product session, and learn from each round.",
       "category": "engineering",
-      "keywords": ["planning", "evaluation", "t3-code", "multi-agent"]
+      "keywords": [
+        "planning",
+        "evaluation",
+        "multi-agent",
+        "harness-agnostic"
+      ]
     }
   ]
 }

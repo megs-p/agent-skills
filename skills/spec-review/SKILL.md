@@ -10,6 +10,13 @@ Find his skill and follow it exactly:
 - as a plugin skill: `mattpocock-skills:code-review`;
 - as files: `code-review/SKILL.md` in the agent skills folder, usually `~/.agents/skills/`.
 
-Wherever it, or `implement`, says `/code-review`, use this skill. If neither copy is installed, say so and stop.
+Wherever it, or `implement`, says `/code-review`, use this skill.
+
+If neither copy is installed, review the diff directly on the same two axes, each in its own pass:
+
+1. **Spec**: for each requirement in the spec, is it implemented, partly implemented or missing? Anything built that the spec didn't ask for?
+2. **Standards**: does the diff follow the repo's written rules (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, a coding-standards file)? Cite the rule for each finding.
+
+Report the two lists side by side, each finding with its `file:line`.
 
 When the work has a `work/<feature>/` folder, `plan.md` there is the spec. Also give the Spec reviewer `decisions.md`: a logged departure from the plan with a reason is a decision for the user to judge, not a silent miss.
