@@ -1,0 +1,18 @@
+{
+  "name": "agent-skills",
+  "version": "0.1.0",
+  "description": "Run a feature as a loop of threads: a product thread that launches and gates a planner, a builder and an evaluator, with a decision log and a reflect step that feeds lessons into the next plan.",
+  "author": {
+    "name": "megs-p",
+    "url": "https://github.com/megs-p"
+  },
+  "repository": "https://github.com/megs-p/agent-skills",
+  "license": "MIT",
+  "keywords": ["planning", "evaluation", "t3-code", "multi-agent", "retrospective"],
+  "skills": [
+    "./skills/product-loop",
+    "./skills/decision-log",
+    "./skills/reflect",
+    "./skills/spec-review"
+  ]
+}
