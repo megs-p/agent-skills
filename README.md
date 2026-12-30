@@ -30,6 +30,7 @@ It works in any agent harness. It needs only two things:
 | [`product-loop`](skills/product-loop/SKILL.md) | Makes the current session the product session. It writes the brief with you, starts the three workers in turn, checks every gate, and keeps a status board. [briefs.md](skills/product-loop/briefs.md) holds the worker briefs; [harnesses.md](skills/product-loop/harnesses.md) says how to start workers in T3 Code, Claude Code, Codex, from a shell, or by hand. |
 | [`decision-log`](skills/decision-log/SKILL.md) | The builder's log, `work/<feature>/decisions.md`: one row per decision, with why, evidence and result. Rows are only ever added, and the log is checked against what really happened before handing back. |
 | [`reflect`](skills/reflect/SKILL.md) | Turns a finished round into a few lessons, each sent to the one place that changes what the next agent does. Nothing is applied until you approve. |
+| [`friction-review`](skills/friction-review/SKILL.md) | Looks back over the last week of agent sessions for failed tool calls, blocked commands, interruptions and corrections, and proposes at most five fixes, each at the highest layer that works (code, a check, a skill, a line of instructions). A small script does the counting. Nothing is applied until you approve. |
 | [`spec-review`](skills/spec-review/SKILL.md) | Reviews a diff on two axes: does it match the spec, and does it follow the repo's rules? The two reviews run apart so one doesn't colour the other. |
 
 Every feature gets one branch, `feat/<feature>`, its own checkout, and one folder:
